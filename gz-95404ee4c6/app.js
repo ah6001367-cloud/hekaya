@@ -50,7 +50,6 @@ R.home=function(el){
   +tile('zet','var(--mus)','<path d="M13 2L4 14h6l-1 8 9-12h-6z"/>','وضع الزتونة','كروت بتسحبها: رقم واحد في كل كارت + الكود')
   +tile('codes','var(--teal)','<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>','ملخص سياسة الوحدة','14 كود: الغرض، المتطلبات، المسؤول، السجلات')
   +tile('quiz','var(--org)','<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.2 14.6L6.6 12.4l1.6-1.6 2.6 2.6 5-5 1.6 1.6z"/>','اختبر نفسك','44 سؤال اختيار + 25 سؤال قصير')
-  +tile('warn','var(--paper2)','<path d="M12 2L1 21h22zM11 10h2v5h-2zm0 6h2v2h-2z"/>','تناقضات + مش موجود','المواضع اللي الملف نفسه مختلف فيها، وإيه اللي ناقص')
   +'<p class="foot">المحتوى كله من ملف المذاكرة بتاعك (44 صفحة): سياسات الوحدة، الانفوجراف وكلام الشات. التسجيلات الصوتية تقريبية. التقدم بيتحفظ على موبايلك بس. الصفحة بتشتغل بدون نت بعد أول فتح.</p>';
   el.querySelectorAll('.tile').forEach(function(t){t.onclick=function(){go(t.dataset.go)}});
 };
@@ -301,7 +300,7 @@ function svList(){
   if(f==='all'&&!q){
     var h='<div class="grid">';
     SGK.forEach(function(id,i){var c=D.C[cid(id)],g=D.SG[id];
-      h+='<button class="card cc" data-id="'+id+'" style="background:'+(i%3==0?'#fbf4de':i%3==1?'#f7e7b8':'#e0f1ec')+'"><b>'+esc(id)+'</b><span>'+fx(shortTi(c.ti))+'</span>'+(g.hb?'':'<em class="thin">من سياسة الوحدة بس</em>')+'</button>'});
+      h+='<button class="card cc" data-id="'+id+'" style="background:'+(i%3==0?'#fbf4de':i%3==1?'#f7e7b8':'#e0f1ec')+'"><b>'+esc(id)+'</b><span>'+fx(shortTi(c.ti))+'</span>'+''+'</button>'});
     box.innerHTML=h+'</div>';
   }else{
     var out='',n=0;
@@ -328,10 +327,10 @@ R.svd=function(el,id){
   var g=D.SG[id],c=D.C[cid(id)],idx=SGK.indexOf(id);
   setTitle(id,function(){go('sv')});
   function sec(k){
-    if(!g[k].length)return '<div class="card box sec" style="background:#ece3c9"><div class="sh" style="--c:'+SEC[k][1]+'">'+SEC[k][0]+'</div><p class="sub" style="margin:6px 0 0">مفيش في نقط المقيّم بالكتيب لهذا الكود.</p></div>';
+    if(!g[k].length)return '';
     return '<div class="card box sec"><div class="sh" style="--c:'+SEC[k][1]+'">'+SEC[k][0]+'</div><ul class="bl">'+g[k].map(function(x){return '<li>'+fx(x)+'</li>'}).join('')+'</ul></div>'}
   var h='<div class="ch">'+esc(id)+'</div><h2 style="font-size:26px">'+fx(shortTi(c.ti))+'</h2>'
-   +'<div class="srcb '+(g.hb?'':'thinb')+'">'+(g.hb?'نقط المُقيّم من كتيب جاهار (صور الصفحات). الإجابات من سياسة وحدتكم.':'الصور ما غطّتش الكود ده. الكلام كله من سياسة الوحدة، مش من نقط المقيّم.')+'</div>'
+   +'<div class="srcb '+(g.hb?'':'thinb')+'">'+(g.hb?'نقط المُقيّم من كتيب جاهار (صور الصفحات). الإجابات من سياسة وحدتكم.':'المصدر: سياسة الوحدة لهذا الكود.')+'</div>'
    +sec('look')+sec('walk')+sec('who')
    +'<h3>أسئلة متوقعة</h3><p class="sub" style="margin:-2px 0 8px">الصياغة تقريبية. الإجابة هي المفروض وحدة كويسة تقولها، مش نص تحفظه.</p>';
   g.qa.forEach(function(p,i){h+='<div class="card acc qa"><button><span>'+fx(p[0])+'</span>'+ICO.chev+'</button><div class="bd"><div class="ans2">'+fx(p[1])+'</div></div></div>'});
