@@ -44,13 +44,13 @@ R.home=function(el){
   var nm=Object.keys(st.mem).filter(function(k){return st.mem[k]}).length;
   el.innerHTML='<div class="card hero"><h2>سياسات<br>تحسين الأداء</h2><p>وحدة كيلو 11 · '+lt('QPI.01')+' إلى '+lt('QPI.08')+' · كل حاجة من السياسات نفسها</p></div>'
   +'<div class="stats"><div class="card stat" style="background:var(--mus2)"><b>'+nm+'/'+D.Z.length+'</b><span>كروت حفظتها</span></div>'
-  +'<div class="card stat" style="background:#cfeee8"><b>'+(st.best!=null?st.best+'/'+D.Q.length:'—')+'</b><span>أحسن نتيجة</span></div>'
-  +'<div class="card stat" style="background:#f9d2bd"><b>'+st.wrong.length+'</b><span>أسئلة غلط للمراجعة</span></div></div>'
+  +'<div class="card stat" style="background:#d6f4ec"><b>'+(st.best!=null?st.best+'/'+D.Q.length:'—')+'</b><span>أحسن نتيجة</span></div>'
+  +'<div class="card stat" style="background:#ffd9e4"><b>'+st.wrong.length+'</b><span>أسئلة غلط للمراجعة</span></div></div>'
   +tile('pols','var(--org)','<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>','السياسات الـ 8','كل سياسة: الفكرة، الخطوات، الأرقام، أسئلة متوقعة، الغلطة اللي بتوقع')
   +tile('ind','var(--teal)','<path d="M5 20V10h3v10zm5.500 0V4h3v16zM16 20v-7h3v7z"/>','المؤشرات (91)','كل مؤشر بمسؤوله وتكراره، وبحث وفلتر')
   +tile('zet','var(--mus)','<path d="M13 2L4 14h6l-1 8 9-12h-6z"/>','وضع الزتونة','كروت بتسحبها: رقم واحد في كل كارت')
   +tile('quiz','var(--org)','<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.2 14.6L6.6 12.4l1.6-1.6 2.6 2.6 5-5 1.6 1.6z"/>','اختبر نفسك',D.Q.length+' سؤال اختيار + '+D.S.length+' سؤال قصير')
-  +'<p class="foot" style="text-align:center;font-weight:800;line-height:2;margin-top:26px">الهيئة العامة للرعاية الصحية<br>وحدة طب أسرة الكيلو 11<br>إعداد دكتور صيدلي: أحمد محمود علي حسن</p>';
+  +'<p class="foot" style="text-align:center;font-weight:800;line-height:2;margin-top:26px">الهيئة العامة للرعاية الصحية<br>وحدة طب أسرة الكيلو 11<br>إعداد دكتور محمود علي رمضان</p>';
   el.querySelectorAll('.tile').forEach(function(t){t.onclick=function(){go(t.dataset.go)}});
 };
 function tile(v,bg,path,t,s){return '<button class="card tile" data-go="'+v+'"><i style="background:'+bg+'"><svg viewBox="0 0 24 24">'+path+'</svg></i><div><b>'+t+'</b><small>'+s+'</small></div></button>'}
@@ -95,7 +95,7 @@ function zdraw(anim){
   if(L.length>2){var b2=document.createElement('div');b2.className='card zc back2';w.appendChild(b2)}
   if(L.length>1){var b1=document.createElement('div');b1.className='card zc back1';w.appendChild(b1)}
   var f=document.createElement('div');f.className='card zc front'+(anim?(zdir==='r'?' in-r':' in-l'):'');
-  f.style.background=['#fbf4de','#fbf4de'][0];
+  f.style.background=['#ffffff','#ffffff'][0];
   f.innerHTML=cardHTML(z);w.appendChild(f);
   var m=$('#zm');m.style.visibility='';m.className='mem'+(st.mem[z.id]?' on':'');
   m.innerHTML=ICO.ck+(st.mem[z.id]?'حفظتها':'حفظتها؟');
@@ -145,7 +145,7 @@ document.addEventListener('keydown',function(e){
 
 /* ---------- policies ---------- */
 var PF={f:'all',q:''};
-var COL=['#fbf4de','#f7e7b8','#e0f1ec'];
+var COL=['#ffffff','#ece6ff','#dff6ef'];
 var SC=['var(--mus)','var(--teal)','var(--org)'];
 function pidx(id){for(var k=0;k<D.P.length;k++)if(D.P[k].id===id)return k;return -1}
 R.pols=function(el){
@@ -224,7 +224,7 @@ R.quiz=function(el){
   setTitle('اختبر نفسك');
   var q=st.quiz;var h='<h2>اختبر نفسك</h2><p class="sub">'+D.Q.length+' سؤال اختيار من السياسات. بعد كل إجابة بتشوف صح ولا غلط ومصدره.</p>';
   if(q&&!q.done&&q.order&&q.i<q.order.length){
-    h+='<div class="card box" style="background:#fff1d6"><b>عندك اختبار مش خلصان</b><div class="sub">'+esc(q.label)+' · وصلت لسؤال '+(q.i+1)+' من '+q.order.length+'</div><button class="btn org sm" id="rs" style="margin-top:10px">كمّل من مكانك</button></div>';
+    h+='<div class="card box" style="background:#fff0f3"><b>عندك اختبار مش خلصان</b><div class="sub">'+esc(q.label)+' · وصلت لسؤال '+(q.i+1)+' من '+q.order.length+'</div><button class="btn org sm" id="rs" style="margin-top:10px">كمّل من مكانك</button></div>';
   }
   h+='<button class="btn" id="qa" style="margin:12px 0">ابدأ اختبار كامل ('+D.Q.length+')</button>';
   h+='<button class="btn alt" id="qw" style="margin:12px 0"'+(st.wrong.length?'':' disabled')+'>راجع أسئلتي الغلط ('+st.wrong.length+')</button>';
