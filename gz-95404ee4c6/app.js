@@ -50,7 +50,7 @@ R.home=function(el){
   +tile('zet','var(--mus)','<path d="M13 2L4 14h6l-1 8 9-12h-6z"/>','وضع الزتونة','كروت بتسحبها: رقم واحد في كل كارت + الكود')
   +tile('codes','var(--teal)','<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>','ملخص سياسة الوحدة','14 كود: الغرض، المتطلبات، المسؤول، السجلات')
   +tile('quiz','var(--org)','<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.2 14.6L6.6 12.4l1.6-1.6 2.6 2.6 5-5 1.6 1.6z"/>','اختبر نفسك','44 سؤال اختيار + 25 سؤال قصير')
-  +'<p class="foot">المحتوى كله من ملف المذاكرة بتاعك (44 صفحة): سياسات الوحدة، الانفوجراف وكلام الشات. التسجيلات الصوتية تقريبية. التقدم بيتحفظ على موبايلك بس. الصفحة بتشتغل بدون نت بعد أول فتح.</p>';
+  +'<p class="foot" style="text-align:center;font-weight:800;line-height:2;margin-top:26px">الهيئة العامة للرعاية الصحية<br>وحدة طب أسرة الكيلو 11<br>إعداد دكتور صيدلي: أحمد محمود علي حسن</p>';
   el.querySelectorAll('.tile').forEach(function(t){t.onclick=function(){go(t.dataset.go)}});
 };
 function tile(v,bg,path,t,s){return '<button class="card tile" data-go="'+v+'"><i style="background:'+bg+'"><svg viewBox="0 0 24 24">'+path+'</svg></i><div><b>'+t+'</b><small>'+s+'</small></div></button>'}
@@ -365,6 +365,8 @@ crypto.subtle.importKey('raw',b64(K),'AES-GCM',false,['decrypt']).then(function(
   document.getElementById('tabs').style.display='';
   try{localStorage.setItem('gahar_k',K)}catch(e){}
   main(w.D);
-  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+  if('serviceWorker' in navigator){(function(){var had=!!navigator.serviceWorker.controller,done=false;
+navigator.serviceWorker.addEventListener('controllerchange',function(){if(done||!had)return;done=true;var m=document.createElement('div');m.textContent='في نسخة جديدة، بنحدّث...';m.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99;background:#1c2a4a;color:#fff;text-align:center;padding:10px;font-weight:800';document.body.appendChild(m);setTimeout(function(){location.reload()},700)});
+navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){r.update();document.addEventListener('visibilitychange',function(){if(!document.hidden)r.update()})}).catch(function(){});})()}
 }).catch(function(){msg('الرابط غلط أو ناقص. افتح الرابط الكامل اللي اتبعتلك.')});
 })();
