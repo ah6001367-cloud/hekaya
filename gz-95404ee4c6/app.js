@@ -365,7 +365,6 @@ crypto.subtle.importKey('raw',b64(K),'AES-GCM',false,['decrypt']).then(function(
   var code=new TextDecoder().decode(buf);var w={};(new Function('window',code))(w);
   document.getElementById('tabs').style.display='';
   try{localStorage.setItem('gahar_k',K)}catch(e){}
-  if(h){try{history.replaceState(null,'',location.pathname)}catch(e){}}
   main(w.D);
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 }).catch(function(){msg('الرابط غلط أو ناقص. افتح الرابط الكامل اللي اتبعتلك.')});
